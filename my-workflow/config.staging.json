@@ -1,0 +1,10 @@
+{
+    "evms": [
+        {
+            "snapshotContract": "",
+            "chainSelectorName": "ethereum-testnet-sepolia",
+            "gasLimit": "500000",
+            "isTestnet": true
+        }
+    ]
+}

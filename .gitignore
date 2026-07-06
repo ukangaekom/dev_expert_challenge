@@ -1,0 +1,25 @@
+# Env files
+.env
+
+# Build artifacts
+out/
+cache/
+node_modules/
+my-workflow/node_modules/
+broadcast/
+contracts/broadcast/
+
+# Logs
+*.log
+anvil.log
+
+# CRE Secrets
+secrets.yaml
+my-workflow/secrets.yaml
+
+# CRE tmp files
+my-workflow/tmp.js
+my-workflow/tmp.wasm
+
+# OS files
+.DS_Store
