@@ -1,7 +1,7 @@
 {
     "evms": [
         {
-            "snapshotContract": "",
+            "snapshotContract": "0x295923b3d9E08624A9B6B03DA8b3DA79e7346718",
             "chainSelectorName": "ethereum-testnet-sepolia",
             "gasLimit": "500000",
             "isTestnet": true

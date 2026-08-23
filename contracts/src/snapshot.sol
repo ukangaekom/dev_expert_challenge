@@ -1,16 +1,18 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.34;
 
-interface ISnapshot {
+import {ReceiverTemplate} from "./interfaces/ReceiverTemplate.sol";
+
+contract Snapshot is ReceiverTemplate {
+
+    // ============== STRUCT ====================================
     struct Record {
         string token;
         uint256 price;
         uint256 blockNumber;
         uint256 timestamp;
     }
-}
 
-contract Snapshot is ISnapshot {
     // ==============EVENTS =====================================
     // @dev The timestamp, blockNumber, price, token and tokenAddress are entirely dependent on Chainlink Price Feed, hence it is trusted.
     event SnapshotUpdated(
@@ -22,28 +24,36 @@ contract Snapshot is ISnapshot {
     );
 
     // ==============STATE VARIABLES =====================================
-    address public forwarder;
 
-    mapping(address => Snapshot.Record) public marketRecords;
+    mapping(address => Record) public marketRecords;
 
     // ==============ERRORS =====================================
-    error InvalidForwarderAddress();
     error UnauthorizedCaller();
 
     // ==============CONSTRUCTOR =====================================
-    constructor(address _forwarder) {
-        require(_forwarder != address(0), InvalidForwarderAddress());
-        forwarder = _forwarder;
+    constructor(address _forwarder) ReceiverTemplate(_forwarder) {}
+
+    // ==============MODIFIERS =====================================
+  
+
+    // ==============EXTERNAL FUNCTIONS =====================================
+    
+    function getLatestRecord(
+        address token
+    ) external view returns (Record memory) {
+        return _readSnapShot(token);
     }
 
-    // ==============MODIFIDERS =====================================
-    modifier onlyForwarder() {
-        require(msg.sender == forwarder, UnauthorizedCaller());
-        _;
+    // ---------------------- CRE Report Function ---------------------------
+    function _processReport(bytes calldata report) internal override {
+        (address token, string memory tokenName, uint256 price, uint256 blockNumber, uint256 timestamp) = abi.decode(report, (address, string, uint256, uint256, uint256));
+
+        // Implementation of Core Update Logic
+        _snapshot(token, Record({ token: tokenName, price: price, blockNumber: blockNumber, timestamp: timestamp }));
     }
 
     // ==============INTERNAL FUNCTIONS =====================================
-    function _snapshot(address token, Record calldata record) internal {
+    function _snapshot(address token, Record memory record) internal {
         marketRecords[token] = record;
         emit SnapshotUpdated(
             token,
@@ -59,18 +69,5 @@ contract Snapshot is ISnapshot {
     ) internal view returns (Record memory) {
         return marketRecords[token];
     }
-
-    // ==============EXTERNAL FUNCTIONS =====================================
-    function snapshot(
-        address token,
-        Record calldata record
-    ) external onlyForwarder {
-        _snapshot(token, record);
-    }
-
-    function getLatestRecord(
-        address token
-    ) external view returns (Record memory) {
-        return _readSnapShot(token);
-    }
 }
+

@@ -107,3 +107,41 @@ make simulate
 
 ## 🔍 Nerd Section: How we got the Block Number
 Chainlink aggregators give us the price and the time (`updatedAt`), but not the exact block number. To solve this, our workflow uses a clever trick! It looks back at the blockchain's history (using `evm.filterLogs`) to find the exact moment the `AnswerUpdated` event was shouted by the reporter. That gives us the exact, undeniable Block Number! 🧠✨
+
+
+
+## Demo
+
+<p align="center">
+  <video src="./public/chainlink_snapshot_demo_fast.mp4" controls="controls" width="100%" style="max-width: 800px;">
+    Your browser does not support the video tag.
+  </video>
+</p>
+
+## Transaction Proof
+
+**Sepolia CRE Snapshot Update TxHash:** [**CRE_TxHash**](https://sepolia.etherscan.io/tx/0x30a6c72b2a6716a02c6c2546d2af30fffc2389d638040fe31c2edab0739b610e)
+**Sepolia CRE Snapshot Update TxHash 2:** [**CRE_TxHash 2**](https://sepolia.etherscan.io/tx/0xdc9be72a9096383336b470bdd2c5ff0db150f6deaeabab1139834bbc5e7817fc)
+
+
+**Deployed Contract:** [**Snapshot**](https://sepolia.etherscan.io/address/0x295923b3d9E08624A9B6B03DA8b3DA79e7346718)
+
+**Deployed Contract Hash:** [**SnapshotHash**](https://sepolia.etherscan.io/tx/0x37af4c298d62b37e75c1834b91320b0a88d397396606c09f132de3c8b8f8c177)
+
+
+## Key Exercise Application
+Beyond standard prediction markets, this architecture unlocks high-volume financial instruments—most notably Time-Based Binary Options for Crypto, Commodities, and Forex pairs.
+
+Using Chainlink Runtime Environment (CRE), you can deploy a scalable, multi-chain binary market without liquidity fragmentation or bridge vulnerabilities.
+
+1. **Single-Chain Binary Option Market:**
+Binary options pay out based on a strict time-bound condition (e.g., "Will BTC close above $95,000 at 24:00 UTC?").
+While standard onchain price feeds can resolve single-chain markets, they require external Web2 scripts or keeper bots to trigger settlement transactions. CRE transforms the smart contract into a self-executing system:
+
+**Decentralized Cron Triggers**: CRE automatically locks the market and fetches offchain snapshot data at exact timestamp boundaries.
+
+**Automated Settlement:** It signs consensus reports and executes resolution onchain—eliminating centralized server management and bot infrastructure costs.
+
+2. **Multi-Chain Binary Option Market:**
+Expanding a binary market across multiple blockchains creates a critical challenge: Oracle Desynchronization.
+Standard price feeds update at different block times and deviation heartbeats across L2s. At 24:00:00 UTC, the BTC/USD price might record as $95,001 on Arbitrum but $94,999 on Base. This divergence causes conflicting settlement outcomes across chains and opens the protocol to cross-chain latency arbitrage.
