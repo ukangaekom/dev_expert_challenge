@@ -112,6 +112,13 @@ Chainlink aggregators give us the price and the time (`updatedAt`), but not the 
 
 ## Demo
 
+
+
+https://github.com/user-attachments/assets/f7bd759b-51d2-4eff-adc0-1db2ec57ed9d
+
+
+
+
 <p align="center">
   <video src="./public/chainlink_snapshot_demo_fast.mp4" controls="controls" width="100%" style="max-width: 800px;">
     Your browser does not support the video tag.
